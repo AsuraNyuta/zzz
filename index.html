@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #todo-list { margin-top: 20px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    <input type="text" id="todo-input" placeholder="Add a new task...">
+    <button id="add-todo">Add</button>
+
+    <ul id="todo-list"></ul>
+
+    <script>
+        const todoInput = document.getElementById('todo-input');
+        const addTodoButton = document.getElementById('add-todo');
+        const todoList = document.getElementById('todo-list');
+
+        // Load todos from local storage
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        todos.forEach(todo => {
+            addTodoToList(todo);
+        });
+
+        // Add event listener to the Add button
+        addTodoButton.addEventListener('click', () => {
+            const todoText = todoInput.value;
+            if (todoText) {
+                addTodoToList(todoText);
+                todos.push(todoText);
+                localStorage.setItem('todos', JSON.stringify(todos));
+                todoInput.value = '';
+            }
+        });
+
+        function addTodoToList(todo) {
+            const li = document.createElement('li');
+            li.textContent = todo;
+            todoList.appendChild(li);
+        }
+    </script>
+</body>
+</html>
